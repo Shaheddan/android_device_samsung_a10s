@@ -309,6 +309,10 @@ PRODUCT_PACKAGES += \
     init.recovery.samsung.rc \
     init.target.rc \
 
+# TEE storage folder, needed to set a screen lock (see the comments in the file)
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/rootdir/etc/init.a10s.tee.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.a10s.tee.rc
+
 # Screen density
 PRODUCT_AAPT_CONFIG := xxxhdpi
 PRODUCT_AAPT_PREF_CONFIG := xxxhdpi
