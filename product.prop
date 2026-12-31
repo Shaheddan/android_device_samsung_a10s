@@ -1,5 +1,44 @@
-ro.omc.build.id=52303980
-ro.omc.build.version=A107FOXM8CVE3
-ro.omc.changetype=DATA_RESET_ON,TRUE
-ro.omc.disabler=FALSE
-ro.simbased.changetype=NO_DFLT_CSC,OMC
+# These two normally sit in the vendor's build.prop, but our vendor image is a ready one
+ro.apex.updatable=true
+ro.zygote=zygote64_32
+
+# Bluetooth. Android only starts the profiles that are switched on here.
+bluetooth.device.class_of_device=90,2,12
+bluetooth.profile.a2dp.source.enabled=true
+bluetooth.profile.asha.central.enabled=true
+bluetooth.profile.avrcp.target.enabled=true
+bluetooth.profile.bas.client.enabled=true
+bluetooth.profile.gatt.enabled=true
+bluetooth.profile.hfp.ag.enabled=true
+bluetooth.profile.hid.device.enabled=true
+bluetooth.profile.hid.host.enabled=true
+bluetooth.profile.map.server.enabled=true
+bluetooth.profile.opp.enabled=true
+bluetooth.profile.pan.nap.enabled=true
+bluetooth.profile.pan.panu.enabled=true
+bluetooth.profile.pbap.server.enabled=true
+bluetooth.profile.sap.server.enabled=true
+
+# Bluetooth sound goes through our own HAL (bluetooth/), not through the vendor's old one
+persist.bluetooth.system_audio_hal.enabled=true
+
+# Debugging. llkd restarts a phone when a kernel thread sleeps for long, and several of
+# MediaTek's display, GPU and modem threads always look like that.
+ro.llk.enable=0
+ro.khungtask.enable=0
+
+# Display: 720x1520 at 271 dpi. PowerVR GE8320: draw apps with OpenGL, not Vulkan.
+ro.sf.lcd_density=280
+debug.hwui.renderer=skiagl
+ro.hwui.use_vulkan=false
+ro.surface_flinger.use_color_management=false
+
+# Memory: 2 or 3 GB
+ro.config.low_ram=true
+
+# Telephony: LTE, WCDMA and GSM on both SIMs
+ro.telephony.default_network=9,9
+
+# Volume steps
+ro.config.vc_call_vol_steps=7
+ro.config.media_vol_steps=25
