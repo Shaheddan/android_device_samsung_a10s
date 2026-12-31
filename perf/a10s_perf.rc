@@ -1,0 +1,6 @@
+# Clock floors for touches and games (Settings > System > Performance). init.a10s.rc starts it.
+service a10s_perf /system_ext/bin/a10s_perf
+    class late_start
+    user system
+    group system input
+    disabled

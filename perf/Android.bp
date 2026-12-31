@@ -1,0 +1,12 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "a10s_perf",
+    srcs: ["a10s_perf.cpp"],
+    init_rc: ["a10s_perf.rc"],
+    shared_libs: ["libbase"],
+    system_ext_specific: true,
+}
