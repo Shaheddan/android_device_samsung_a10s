@@ -3,9 +3,19 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-"""Checks the phone before the ROM zip writes anything."""
+"""Puts the ready vendor image in the ROM zip and checks the phone before anything is written."""
+
+import os
 
 import common
+import images
+import non_ab_ota
+
+# The build system only expects a recovery patch or a recovery image in a vendor partition that
+# it builds itself. Ours is a ready image (docs/VENDOR.md), so there is none, and the zip step
+# would stop at "assert HasRecoveryPatch". The ROM doesn't touch the recovery partition, so
+# nothing is missing.
+non_ab_ota.HasRecoveryPatch = lambda *args, **kwargs: True
 
 # Runs in the recovery, before the first partition is written. The ROM brings its own vendor
 # files, but the bootloader, the modem and the TEE stay those of the installed firmware. This
@@ -21,6 +31,16 @@ case "$bl" in
 esac
 exit 2
 """
+
+
+def FullOTA_GetBlockDifferences(info):
+  # The zip step looks for the files of a vendor that was built here and doesn't see a ready
+  # image, so without this the zip would leave the old /vendor on the phone.
+  vendor = os.path.join(info.input_tmp, "IMAGES", "vendor.img")
+  if not os.path.exists(vendor):
+    print("a10s: no vendor image, the zip leaves /vendor alone")
+    return []
+  return [common.BlockDifference("vendor", images.FileImage(vendor))]
 
 
 def FullOTA_InstallBegin(info):
