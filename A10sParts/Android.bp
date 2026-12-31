@@ -1,0 +1,35 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Settings > Battery > Charging (bypass charging, charging control and charging speed)
+// and Settings > System > Performance (performance profiles). Runs as system
+// (platform key, android.uid.system) to write the charger node, use the hidden health API,
+// set the profile property and restart the phone.
+android_app {
+    name: "A10sParts",
+
+    srcs: ["src/**/*.java"],
+    resource_dirs: ["res"],
+    certificate: "platform",
+    platform_apis: true,
+    system_ext_specific: true,
+    privileged: true,
+
+    static_libs: [
+        "org.lineageos.platform.internal",
+        "org.lineageos.settings.resources",
+        // Flashlight page: the Samsung-ext flashlight HAL.
+        "vendor.samsung_ext.hardware.camera.flashlight-V2-java",
+    ],
+
+    required: ["privapp_allowlist_org.lineageos.settings.a10s"],
+}
+
+prebuilt_etc {
+    name: "privapp_allowlist_org.lineageos.settings.a10s",
+    src: "privapp_allowlist_org.lineageos.settings.a10s.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}

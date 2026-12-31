@@ -1,0 +1,658 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_title">A10s Parts</string>
+    <string name="charging_title">Charging optimisation</string>
+
+    <!-- Page layout -->
+    <string name="charging_intro">Choose how your phone charges: run it straight from the charger, stop at a level, or finish charging on a schedule.</string>
+    <string name="charging_footer">Bypass charging and charge limits keep the battery cooler and away from a full charge, which slows battery wear. Normal charging always comes back when you unplug the charger.</string>
+    <string name="charging_footer_no_bypass">Charge limits keep the battery away from a full charge, which slows battery wear. Normal charging always comes back when you unplug the charger.</string>
+    <string name="percent">%1$d%%</string>
+
+    <!-- Bypass -->
+    <string name="category_bypass">Bypass charging</string>
+    <string name="bypass_now_title">Bypass now</string>
+    <string name="bypass_now_summary">Stop charging and run the phone from the charger, holding the current level</string>
+
+    <!-- Charging control -->
+    <string name="category_control">Charging control</string>
+    <string name="control_title">Charging control</string>
+    <string name="control_summary_off">Off</string>
+    <string name="control_summary_paused">Paused while bypass now is on</string>
+    <string name="mode_limit_title">Limit and bypass</string>
+    <string name="mode_limit_summary">Charge to the level below, then run from the charger</string>
+    <string name="mode_limit_title_no_bypass">Limit charging</string>
+    <string name="mode_limit_summary_no_bypass">Stop charging at the level below</string>
+    <string name="mode_auto_title">Automatic schedule</string>
+    <string name="mode_auto_summary" formatted="false">Pause at 80% overnight and finish just before your next alarm</string>
+    <string name="mode_custom_title">Custom schedule</string>
+    <string name="mode_custom_summary" formatted="false">Pause at 80% and finish by a time you choose</string>
+    <string name="limit_title">Charge limit</string>
+    <string name="limit_summary">Stop at %1$d%%</string>
+    <string name="start_time_title">Start time</string>
+    <string name="start_time_summary">Takes effect when you plug in after %1$s</string>
+    <string name="target_time_title">Full charge by</string>
+    <string name="target_time_summary">Battery is full by %1$s</string>
+
+    <!-- Charging speed -->
+    <string name="category_speed">Charging speed</string>
+    <string name="speed_title">Charging speed</string>
+    <string name="speed_summary">Slow charging is gentler on the battery and keeps the phone cooler</string>
+    <string name="speed_slow">Slow</string>
+    <string name="speed_fast">Fast</string>
+    <string name="speed_super_fast">Super fast</string>
+
+    <!-- Status card: chip -->
+    <string name="chip_battery">On battery</string>
+    <string name="chip_charging">Charging</string>
+    <string name="chip_fast">Fast charging</string>
+    <string name="chip_slow">Slow charging</string>
+    <string name="chip_full">Full</string>
+    <string name="chip_bypass">Bypass active</string>
+    <string name="chip_starting">Starting</string>
+
+    <!-- Status card: title and summary -->
+    <string name="status_battery_title">On battery</string>
+    <string name="status_battery_bypass">Bypass starts when you plug in a charger</string>
+    <string name="status_battery_limit">Charging will stop at %1$d%%</string>
+    <string name="status_battery_auto">Charging will finish just before your alarm</string>
+    <string name="status_battery_custom">Charging will finish by %1$s</string>
+    <string name="status_battery_normal">Plug in a charger to charge</string>
+    <string name="status_bypass_title">Running from the charger</string>
+    <string name="status_bypass_now">Battery held at %1$d%%</string>
+    <string name="status_bypass_limit">Limit reached, battery held at %1$d%%</string>
+    <string name="status_bypass_schedule">Paused at %1$d%%, full by %2$s</string>
+    <string name="status_bypass_alarm">Paused at %1$d%%, full before your alarm</string>
+    <string name="status_charging_title">Charging</string>
+    <string name="status_full_title">Fully charged</string>
+    <string name="status_charging_limit">Bypass starts at %1$d%%</string>
+    <string name="status_charging_limit_no_bypass">Charging stops at %1$d%%</string>
+    <string name="status_charging_custom">Pauses at 80%%, full by %1$s</string>
+    <string name="status_charging_auto">Pauses at 80%%, full before your alarm at %1$s</string>
+    <string name="status_charging_no_alarm">No alarm set, charging normally</string>
+    <string name="status_charging_normal">Charging normally</string>
+    <string name="status_full_summary">The charger is powering the phone</string>
+    <string name="status_starting_title">Starting bypass…</string>
+    <string name="status_starting_summary">Takes effect in a moment</string>
+
+    <!-- Settings > System > Performance -->
+    <string name="perf_title">Performance</string>
+    <string name="perf_back">Back</string>
+    <string name="perf_active_label">Active profile</string>
+    <string name="perf_since_restart">Since the last restart</string>
+    <string name="perf_gaming_title">Gaming boost</string>
+    <string name="perf_gaming_apps_title">Game list</string>
+    <string name="perf_gaming_apps_none">Every game on the phone. Add emulators and other apps here; Game Mode turns on by itself when one opens.</string>
+    <plurals name="perf_gaming_apps_count">
+        <item quantity="one">Every game, plus %1$d app you added. Game Mode turns on by itself when one opens.</item>
+        <item quantity="other">Every game, plus %1$d apps you added. Game Mode turns on by itself when one opens.</item>
+    </plurals>
+    <string name="perf_gaming_apps_games">Already in the list: %1$s</string>
+    <string name="perf_gaming_summary_level">%1$s: big cores at least %2$s, little cores %3$s, graphics %4$s</string>
+    <string name="perf_gaming_summary_off">Off: games run like any other app</string>
+    <string name="perf_header_game_level">Gaming level</string>
+    <string name="perf_game_light_desc">Steady frame rates in light games, with the least heat.</string>
+    <string name="perf_game_smooth_desc">A good balance for most games.</string>
+    <string name="perf_game_fast_desc">Heavier 3D games and emulators.</string>
+    <string name="perf_game_max_desc">Full speed for the whole game. Warmer, uses more battery.</string>
+    <string name="perf_game_meta">In games: processor at least %1$s · graphics %2$s</string>
+    <string name="perf_game_meta_full">In games: always full speed, %1$s · graphics %2$s</string>
+    <string name="perf_starts_after_restart">Starts after a restart</string>
+    <string name="perf_live_hint">Live clock speeds, updated every second</string>
+    <string name="perf_little">Little cores</string>
+    <string name="perf_big">Big cores</string>
+    <string name="perf_gpu">Graphics</string>
+    <string name="perf_mhz">MHz</string>
+    <string name="perf_cap">max %1$d</string>
+    <string name="perf_idle">idle</string>
+    <string name="perf_off">off</string>
+    <string name="perf_gauge_desc">Speed level %1$d of 6: %2$s</string>
+
+    <string name="perf_header_profiles">Profiles</string>
+    <string name="perf_badge_default">Default</string>
+    <string name="perf_badge_active">Active</string>
+
+    <string name="perf_stock">Stock</string>
+    <string name="perf_stock_desc">No boost. The phone runs as Samsung tuned it.</string>
+    <string name="perf_light">Light</string>
+    <string name="perf_light_desc">A gentle lift when you touch the screen.</string>
+    <string name="perf_smooth">Smooth</string>
+    <string name="perf_smooth_desc">Fluid scrolling and quick app starts.</string>
+    <string name="perf_fast">Fast</string>
+    <string name="perf_fast_desc">Snappier with heavy apps and games.</string>
+    <string name="perf_max">Max</string>
+    <string name="perf_max_desc">Full speed every time you touch the screen.</string>
+
+    <string name="perf_meta_stock">No boost · up to %1$s</string>
+    <string name="perf_meta_touch">On touch: processor %1$s · graphics %2$s</string>
+    <string name="perf_meta_max">On touch: full speed, up to %1$s</string>
+    <string name="perf_ghz">%1$s GHz</string>
+    <string name="perf_mhz_value">%1$d MHz</string>
+
+    <string name="perf_drawer_title">Show in app drawer</string>
+    <string name="perf_drawer_summary">Open Performance straight from your app list</string>
+    <string name="perf_footer">Heat protection always stays on. If the phone gets too warm it slows itself down, whatever profile you choose. A new profile starts after a restart.</string>
+    <string name="perf_chip_line">%1$s · stock %2$d / %3$d MHz, graphics %4$d MHz</string>
+
+    <string name="perf_bar_subtitle">Starts after a restart</string>
+    <string name="perf_bar_keep">Keep the current profile</string>
+    <string name="perf_restart">Restart</string>
+    <string name="perf_restart_now">Restart now</string>
+    <string name="perf_not_now">Not now</string>
+    <string name="perf_sheet_title">Restart to use %1$s?</string>
+    <string name="perf_sheet_body">Your phone restarts now and starts with %1$s. Save anything you are working on first.</string>
+    <string name="perf_restarting">Restarting…</string>
+    <string name="perf_restart_failed">Could not restart the phone. Restart it yourself to apply the profile.</string>
+
+    <!-- Performance > Memory -->
+    <string name="ram_header">Memory</string>
+    <string name="ram_available_label">Available now</string>
+    <string name="ram_gb">%1$s GB</string>
+    <string name="ram_of_total">of %1$s GB · %2$s GB in use</string>
+    <string name="ram_percent">%1$d%%</string>
+    <string name="ram_used">in use</string>
+    <string name="ram_ring_desc">%1$d%% of RAM in use</string>
+    <string name="ram_zram_line">Compressed: %1$s kept in %2$s</string>
+    <string name="ram_zram_none">Compressed: nothing yet</string>
+    <string name="ram_wb_line">On storage: %1$s</string>
+    <string name="ram_mb">%1$d MB</string>
+    <string name="ram_free_up">Free up RAM</string>
+    <string name="ram_freeing">Closing background apps…</string>
+    <string name="ram_freed">Closed %1$d apps and freed %2$s</string>
+    <string name="ram_nothing_to_free">No apps were waiting in the background</string>
+
+    <string name="ram_apps_header">Background apps</string>
+    <string name="ram_apps_caption">How many apps stay open in the background, ready to come back where you left them. Applies right away.</string>
+    <string name="ram_apps_fewer">Fewer</string>
+    <string name="ram_apps_fewer_desc">Up to %1$d apps. They restart more often but run less in the background.</string>
+    <string name="ram_apps_balanced">Balanced</string>
+    <string name="ram_apps_balanced_desc">Up to %1$d apps, tuned for this phone\'s RAM.</string>
+    <string name="ram_apps_more">More</string>
+    <string name="ram_apps_more_desc">Up to %1$d apps. More of them come back where you left them.</string>
+
+    <string name="ram_zram_header">Compressed RAM (zram)</string>
+    <string name="ram_zram_caption">Apps you are not using get squeezed to about a third of their size and stay in RAM, so more of them stay open. Starts after a restart.</string>
+    <string name="ram_zram_title">%1$d%% · %2$s GB</string>
+    <string name="ram_zram_desc_25">Least work for the processor, fewer apps kept</string>
+    <string name="ram_zram_desc_50">A good balance</string>
+    <string name="ram_zram_desc_75">More apps stay open</string>
+    <string name="ram_zram_desc_100">The most apps, for a little more processor work</string>
+
+    <string name="ram_wb_header">Swap to storage</string>
+    <string name="ram_wb_caption">Once a day, while the phone is idle, apps you have not touched for hours move from compressed RAM to a file on storage. Opening them again takes a moment longer. It uses free storage and wears it a little, so it is off unless you turn it on. Starts after a restart.</string>
+    <string name="ram_wb_off">Off</string>
+    <string name="ram_wb_off_desc">Everything stays in RAM</string>
+    <string name="ram_wb_512">512 MB</string>
+    <string name="ram_wb_1024">1 GB</string>
+    <string name="ram_wb_2048">2 GB</string>
+    <string name="ram_wb_desc">Uses %1$s of free storage</string>
+
+    <string name="ram_bar_title">New memory settings</string>
+    <string name="ram_sheet_title">Restart to use the new memory settings?</string>
+    <string name="ram_sheet_body">Compressed RAM %1$s, swap to storage %2$s. Your phone restarts now, so save anything you are working on first.</string>
+
+    <!-- Settings > Network & internet > VoLTE (experimental) -->
+    <!-- Lock screen styles (Settings > Display) -->
+    <string name="lockscreen_title">Lock screen styles</string>
+    <string name="lockscreen_tile_summary">CaveArt clocks, depth effects and notifications on the lock screen</string>
+    <string name="lockscreen_intro">Adds CaveArt\'s lock screen clocks, depth wallpaper effects and lock screen notifications. CaveArt hooks into System UI through Vector, an Xposed framework, and NeoZygisk; turning this on installs both as KernelSU-Next modules. While it is off, nothing touches System UI.</string>
+    <string name="lockscreen_switch_title">Use CaveArt on the lock screen</string>
+    <string name="lockscreen_switch_summary">Installs Vector and NeoZygisk, then asks you to restart</string>
+    <string name="lockscreen_status_title">Status</string>
+    <string name="lockscreen_state_off">Off</string>
+    <string name="lockscreen_state_requested">Starting\u2026</string>
+    <string name="lockscreen_state_installing">Installing NeoZygisk and Vector\u2026</string>
+    <string name="lockscreen_state_restart">Installed. Restart the phone to finish</string>
+    <string name="lockscreen_state_active">On: CaveArt is loaded into System UI</string>
+    <string name="lockscreen_state_failed">Something went wrong. Turn it off, restart, then try again</string>
+    <string name="lockscreen_state_install_failed">The modules could not be installed. Nothing was changed</string>
+    <string name="lockscreen_state_no_vector">Vector is missing. Turn this off and on again</string>
+    <string name="lockscreen_state_no_ksu">KernelSU-Next isn\'t set up: install the KernelSU-Next manager, open it once, then try again</string>
+    <string name="lockscreen_state_removing">Turned off. The modules it added go away at the next restart</string>
+    <string name="lockscreen_open_title">Open CaveArt</string>
+    <string name="lockscreen_open_summary">Pick clock styles, wallpapers and effects. To add a photo, swipe up on the bar at the bottom and tap +</string>
+    <string name="lockscreen_manager_title">Install KernelSU-Next first</string>
+    <string name="lockscreen_manager_message">CaveArt needs root. This phone\'s kernel already has KernelSU-Next, but its manager app isn\'t installed.\n\n1. Install the KernelSU-Next manager\n2. Open it once\n3. Come back here and turn this on</string>
+    <string name="lockscreen_manager_get">Get the app</string>
+    <string name="lockscreen_manager_have">I have it</string>
+    <string name="lockscreen_open_manager_title">Open KernelSU-Next once</string>
+    <string name="lockscreen_open_manager_message">KernelSU-Next finishes its setup when you open its manager for the first time. Open it, then come back here and turn this on again.</string>
+    <string name="lockscreen_open_manager">Open</string>
+    <string name="lockscreen_installing_title">Installing\u2026</string>
+    <string name="lockscreen_installing_message">NeoZygisk and Vector are being installed. This takes up to a minute.</string>
+    <string name="lockscreen_failed_title">Couldn\'t install the modules</string>
+    <string name="lockscreen_failed_message">CaveArt stays off and nothing was changed. The details are in /data/adb/a10s_caveart/setup.log.</string>
+    <string name="lockscreen_restart_title">Restart now?</string>
+    <string name="lockscreen_restart_on">Vector and NeoZygisk are installed. They start with the phone, so CaveArt works after a restart.</string>
+    <string name="lockscreen_restart_off">The modules this switch added are removed while the phone restarts.</string>
+    <string name="lockscreen_footer">Needs KernelSU-Next, with its manager opened at least once. CaveArt is made for Android 16 and 17; if System UI keeps crashing, turn this off. Modules you had installed yourself stay when you turn it off.\n\nCaveArt by shinichi-c. Vector and NeoZygisk by JingMatrix (GPL-3.0).</string>
+    <string name="lockscreen_restart_now">Restart now</string>
+    <string name="lockscreen_restart_later">Later</string>
+    <string name="category_lockscreen">CaveArt</string>
+
+    <!-- Settings > Battery > Battery health -->
+    <string name="health_title">Battery health</string>
+    <string name="health_capacity">Battery capacity</string>
+    <string name="health_tips">Battery health tips</string>
+    <string name="health_tips_body" formatted="false">Keep it cool. Heat wears a battery fastest, so take the case off for long gaming or charging sessions.\n\nDon\'t keep it full. Charging optimisation can stop at 80%, so the battery spends less time at 100%.\n\nStore it half charged. If you put the phone away for weeks, leave it at around 50%.</string>
+    <string name="health_footer">Battery health is read from the battery and from Samsung\'s saved measurements, not estimated from the battery\'s age.</string>
+    <string name="health_normal">Normal</string>
+    <string name="health_reduced">Reduced</string>
+    <string name="health_replace">Replacement recommended</string>
+    <string name="health_normal_body">Your battery is working normally.</string>
+    <string name="health_reduced_body">Your battery holds noticeably less charge than when it was new.</string>
+    <string name="health_replace_body">Your battery has lost a lot of its capacity. A new one would last much longer.</string>
+    <string name="health_holds">It holds %1$d%% of the charge it held when new.</string>
+    <string name="health_unknown">Not measured yet</string>
+    <string name="health_unknown_body" formatted="false">There is no saved measurement of this battery yet. The phone measures it by itself the next time you charge from 30% or less to full in one go.</string>
+    <string name="health_src_phone">Measured by this phone on %1$s: %2$s mAh of the %3$s mAh it held when new.</string>
+    <string name="health_src_samsung">Compared to when it was new. Last measured by Samsung\'s battery software on %1$s.</string>
+    <string name="health_src_gauge">Reported by the battery\'s fuel gauge.</string>
+    <string name="health_how_measured" formatted="false">The phone measures it again by itself whenever you charge from 30% or less to full in one go.</string>
+    <string name="health_measuring">Measuring now, from %1$d%%: keep the phone on the charger until it is full.</string>
+    <string name="health_cycles">Charge cycles</string>
+    <string name="health_cycles_value">%1$d by %2$s\n+ %3$s counted since</string>
+    <string name="health_cycles_rom">%1$s since %2$s</string>
+    <string name="health_made">Made</string>
+    <string name="health_cables">Charger connections</string>
+    <string name="health_design">Capacity when new</string>
+    <string name="health_mah">%1$s mAh</string>
+    <string name="health_summary">%1$s · %2$d%% capacity</string>
+    <string name="health_summary_unknown">Not measured yet</string>
+
+    <!-- Settings > Battery > Extreme Charging Mode -->
+    <string name="extreme_title">Extreme Charging Mode</string>
+    <string name="extreme_about" formatted="false">When your battery is below 50%, you can turn on Extreme Charging Mode to temporarily pause background activity like app updates for a faster charge. You\'ll still receive calls, texts and notifications.</string>
+    <string name="extreme_turn_on">Turn on now</string>
+    <string name="extreme_turn_off">Turn off</string>
+    <string name="extreme_state_on">On · increasing your charging speed</string>
+    <string name="extreme_state_ready" formatted="false">Ready while your battery is below 50%</string>
+    <string name="extreme_need_charger">Connect a charger to use it</string>
+    <string name="extreme_need_no_bypass">Turn off Bypass now first</string>
+    <string name="extreme_need_below" formatted="false">Only available when the battery is below 50%</string>
+    <string name="extreme_what">What changes while it\'s on</string>
+    <string name="extreme_what_body" formatted="false">· App updates, backups, syncs and other background jobs wait until it turns off.\n· Calls, texts and notifications keep coming in.\n· Fast charging stays exactly as you set it: it is never switched to slow.\n· It turns itself off at 50%, when you unplug, or when Bypass now goes on.</string>
+    <string name="extreme_tile_add">Add to Quick Settings</string>
+    <string name="extreme_tile_add_summary">Turn it on from the notification shade while charging</string>
+    <string name="extreme_footer">For the best results, use a 10 W charger or a stronger one. The phone keeps watching the battery temperature and keeps the battery within a safe range.</string>
+    <string name="extreme_tile">Extreme charging</string>
+    <string name="extreme_tile_on">On</string>
+    <string name="extreme_tile_off">Off</string>
+    <string name="extreme_tile_unavailable" formatted="false">Below 50% on a charger</string>
+    <string name="extreme_tile_bypass">Bypass now is on</string>
+    <string name="extreme_summary_on">On · increasing your charging speed</string>
+    <string name="extreme_summary_off">Increase your charging speed</string>
+
+    <!-- Summaries of the Battery page entries -->
+    <string name="chg_summary_bypass">Bypass now</string>
+    <string name="chg_summary_off">Off</string>
+    <string name="chg_summary_limit">Limit to %1$d%%</string>
+    <string name="chg_summary_auto">Automatic schedule</string>
+    <string name="chg_summary_custom">Custom schedule</string>
+
+    <!-- VoLTE hero -->
+    <!-- Screen colours (Settings > Display) -->
+    <string name="screen_title">Screen colours</string>
+    <string name="screen_header">Colour mode</string>
+    <string name="screen_note">The whole screen changes the moment you pick a mode, this picture included.</string>
+    <string name="screen_footer">Applies right away and stays after a restart. Night Light, extra dim and colour correction still work on top. Every mode but Natural uses a little more battery.</string>
+    <string name="screen_vivid">Vivid</string>
+    <string name="screen_standard">Standard</string>
+    <string name="screen_natural">Natural</string>
+    <string name="screen_cinema">Cinema</string>
+    <string name="screen_vivid_desc">The most saturated, punchiest colours.</string>
+    <string name="screen_standard_desc">A little livelier than Natural.</string>
+    <string name="screen_natural_desc">The screen\'s own colours, unchanged.</string>
+    <string name="screen_cinema_desc">Richer colours for films, photos and everyday use.</string>
+    <string name="screen_saturation">Saturation</string>
+    <string name="screen_contrast">Contrast</string>
+    <string name="screen_warmth">Warmth</string>
+    <!-- Performance split into sections -->
+    <string name="perf_header_settings">Settings</string>
+    <string name="perf_section_speed">Speed</string>
+    <string name="perf_section_gaming">Game Mode</string>
+    <string name="perf_section_memory">Memory</string>
+    <string name="perf_section_speed_summary"><xliff:g id="profile">%1$s</xliff:g> · performance profiles</string>
+    <string name="perf_section_gaming_on">On · <xliff:g id="level">%1$s</xliff:g></string>
+    <string name="perf_section_gaming_off">Off · games run like any other app</string>
+    <string name="perf_section_memory_summary"><xliff:g id="free">%1$s</xliff:g> GB available · zram <xliff:g id="zram">%2$d</xliff:g>%%</string>
+    <string name="perf_section_memory_swap"> · swap <xliff:g id="size">%1$s</xliff:g></string>
+
+    <!-- Dolby Atmos (Settings > Sound & vibration) -->
+    <string name="dolby_title">Dolby Atmos</string>
+    <string name="dolby_off">Off</string>
+    <string name="dolby_on_profile">On · <xliff:g id="profile">%1$s</xliff:g></string>
+    <string name="dolby_playing_through">Playing through: <xliff:g id="output">%1$s</xliff:g></string>
+    <string name="dolby_switched"><xliff:g id="profile">%1$s</xliff:g> for <xliff:g id="reason">%2$s</xliff:g> · your choice comes back when it stops</string>
+    <string name="dolby_reason_call">the call</string>
+    <string name="dolby_reason_detect">what\'s playing</string>
+    <string name="dolby_toast_profile">Dolby: <xliff:g id="profile">%1$s</xliff:g></string>
+    <string name="dolby_out_speaker">Speaker</string>
+    <string name="dolby_out_wired">Wired headphones</string>
+    <string name="dolby_out_bt">Bluetooth</string>
+    <string name="dolby_out_bt_named">Bluetooth: <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="dolby_out_usb">USB audio</string>
+    <string name="dolby_out_hdmi">HDMI</string>
+    <string name="dolby_out_cast">Screen cast</string>
+
+    <string name="dolby_header_profile">Sound profile</string>
+    <string name="dolby_badge_default">Default</string>
+    <string name="dolby_profile_smart">Smart audio</string>
+    <string name="dolby_profile_smart_desc">Adjusts itself to what\'s playing: clear speech in videos and the intelligent equalizer for music.</string>
+    <string name="dolby_profile_movie">Movie</string>
+    <string name="dolby_profile_movie_desc">Surround sound and clear dialogue for films and shows.</string>
+    <string name="dolby_profile_music">Music</string>
+    <string name="dolby_profile_music_desc">Music as it was mixed, with the intelligent equalizer.</string>
+    <string name="dolby_profile_game">Game</string>
+    <string name="dolby_profile_game_desc">Surround for games, so you hear where things come from.</string>
+    <string name="dolby_profile_voice">Voice</string>
+    <string name="dolby_profile_voice_desc">Speech up front, for podcasts, audiobooks and calls on speaker.</string>
+    <string name="dolby_profile_custom">Custom</string>
+    <string name="dolby_profile_custom_desc">Your own equalizer and sound effects.</string>
+
+    <string name="dolby_header_ieq">Intelligent equalizer</string>
+    <string name="dolby_ieq_off">Off</string>
+    <string name="dolby_ieq_off_desc">Use the profile without the intelligent equalizer.</string>
+    <string name="dolby_ieq_detailed">Detailed</string>
+    <string name="dolby_ieq_detailed_desc">Brings out the detail in the highs.</string>
+    <string name="dolby_ieq_balanced">Balanced</string>
+    <string name="dolby_ieq_balanced_desc">Even sound from bass to treble.</string>
+    <string name="dolby_ieq_warm">Warm</string>
+    <string name="dolby_ieq_warm_desc">Gives your sound a softer, warmer character.</string>
+    <string name="dolby_ieq_strength">Strength</string>
+
+    <string name="dolby_header_finetune">Fine-tune</string>
+    <string name="dolby_eq_summary"><xliff:g id="preset">%1$s</xliff:g> · <xliff:g id="bands">%2$d</xliff:g> bands</string>
+    <string name="dolby_fx_summary">Bass, surround, spatial audio, dialogue and more</string>
+    <plurals name="dolby_fx_on">
+        <item quantity="one"><xliff:g id="count">%d</xliff:g> on · bass, surround, spatial audio, dialogue and more</item>
+        <item quantity="other"><xliff:g id="count">%d</xliff:g> on · bass, surround, spatial audio, dialogue and more</item>
+    </plurals>
+    <plurals name="dolby_apps_on">
+        <item quantity="one">On · <xliff:g id="count">%d</xliff:g> app with its own profile</item>
+        <item quantity="other">On · <xliff:g id="count">%d</xliff:g> apps with their own profile</item>
+    </plurals>
+    <plurals name="dolby_apps_off">
+        <item quantity="one"><xliff:g id="count">%d</xliff:g> app set · switching is off</item>
+        <item quantity="other"><xliff:g id="count">%d</xliff:g> apps set · switching is off</item>
+    </plurals>
+
+    <string name="dolby_header_auto">Automatic</string>
+    <string name="dolby_auto_title">Detect what\'s playing</string>
+    <string name="dolby_auto_summary">Switches between Voice, Game, Movie and Music by itself. Your per-app choices come first.</string>
+    <string name="dolby_memory_title">Remember for each device</string>
+    <string name="dolby_memory_summary">The speaker, headphones and each Bluetooth device keep their own settings</string>
+    <string name="dolby_toasts_title">Say when the profile changes</string>
+    <string name="dolby_toasts_summary">Shows a short message when Dolby switches profile by itself</string>
+    <string name="dolby_footer">Dolby Atmos works on the speaker, wired and USB headphones and Bluetooth. Each profile remembers its own equalizer and sound effects.</string>
+
+    <!-- Equalizer -->
+    <string name="dolby_eq_title">Equalizer</string>
+    <string name="dolby_eq_preset">Preset</string>
+    <string name="dolby_eq_bands">Bands</string>
+    <string name="dolby_eq_bands_caption">More bands give you finer control</string>
+    <string name="dolby_eq_n_bands"><xliff:g id="n">%1$d</xliff:g> bands</string>
+    <string name="dolby_eq_view">View</string>
+    <string name="dolby_eq_view_curve">Curve</string>
+    <string name="dolby_eq_view_sliders">Sliders</string>
+    <string name="dolby_eq_drag">Drag to change a band: ±15 dB, <xliff:g id="low">%1$s</xliff:g> to <xliff:g id="high">%2$s</xliff:g></string>
+    <string name="dolby_eq_tuner">Band tuner</string>
+    <string name="dolby_eq_tuner_caption">Step through the bands and set each one in 0.1 dB steps</string>
+    <string name="dolby_eq_band_of">Band <xliff:g id="band">%1$d</xliff:g> of <xliff:g id="count">%2$d</xliff:g></string>
+    <string name="dolby_eq_band_freq">Band <xliff:g id="band">%1$d</xliff:g> · <xliff:g id="freq">%2$s</xliff:g></string>
+    <string name="dolby_eq_prev">Previous band</string>
+    <string name="dolby_eq_next">Next band</string>
+    <string name="dolby_eq_minus">−0.1 dB</string>
+    <string name="dolby_eq_zero">0 dB</string>
+    <string name="dolby_eq_plus">+0.1 dB</string>
+    <string name="dolby_eq_more">More</string>
+    <string name="dolby_eq_footer">Each profile keeps its own equalizer. Headphone correction applies only while those headphones are connected.</string>
+    <string name="dolby_autoeq_title">Headphone correction</string>
+    <string name="dolby_autoeq_summary">Match the equalizer to your headphones\' measured sound</string>
+    <string name="dolby_autoeq_connect">Connect your headphones first. The correction is kept for them and turns on whenever they are connected.</string>
+    <string name="dolby_autoeq_for">For <xliff:g id="output">%1$s</xliff:g></string>
+    <string name="dolby_autoeq_search">Search headphone models</string>
+    <string name="dolby_autoeq_off">Turn off</string>
+    <string name="dolby_autoeq_offline">Couldn\'t download the headphone list. Check your connection and try again.</string>
+    <string name="dolby_autoeq_applied">Correction for <xliff:g id="name">%1$s</xliff:g> is on</string>
+    <string name="dolby_save_title">Save as a preset</string>
+    <string name="dolby_save_summary">Keep this curve under a name of your own</string>
+    <string name="dolby_save_hint">Preset name</string>
+    <string name="dolby_save_ok">Save</string>
+    <string name="dolby_saved">Saved <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="dolby_share_title">Import or export presets</string>
+    <string name="dolby_share_summary">Share your presets as a file</string>
+    <string name="dolby_share_export">Export to a file</string>
+    <string name="dolby_share_import">Import from a file</string>
+    <string name="dolby_share_delete">Delete a saved preset</string>
+    <string name="dolby_no_presets">No saved presets yet</string>
+    <string name="dolby_exported">Exported <xliff:g id="count">%1$d</xliff:g> presets</string>
+    <string name="dolby_imported">Imported <xliff:g id="count">%1$d</xliff:g> presets</string>
+    <string name="dolby_share_failed">That didn\'t work. Is it a Dolby presets file?</string>
+    <string name="dolby_preset_flat">Flat</string>
+    <string name="dolby_preset_custom">Custom</string>
+    <string name="dolby_preset_bass_boost">Bass boost</string>
+    <string name="dolby_preset_treble">Brilliant treble</string>
+    <string name="dolby_preset_vocal_boost">Vocal boost</string>
+    <string name="dolby_preset_rock">Rock</string>
+    <string name="dolby_preset_jazz">Jazz</string>
+    <string name="dolby_preset_pop">Pop</string>
+    <string name="dolby_preset_classical">Classical</string>
+    <string name="dolby_preset_hiphop">Hip hop</string>
+    <string name="dolby_preset_blues">Blues</string>
+    <string name="dolby_preset_electronic">Electronic</string>
+    <string name="dolby_preset_metal">Metal</string>
+    <string name="dolby_preset_acoustic">Acoustic</string>
+    <string name="dolby_preset_bass">Deep bass</string>
+    <string name="dolby_preset_beats">Light bass</string>
+    <string name="dolby_preset_clear">Clear</string>
+    <string name="dolby_preset_deep">Deep</string>
+    <string name="dolby_preset_dubstep">Dubstep</string>
+    <string name="dolby_preset_hardstyle">Hardstyle</string>
+    <string name="dolby_preset_movie">Movie</string>
+    <string name="dolby_preset_rnb">R&amp;B</string>
+    <string name="dolby_preset_vocal">Vocal</string>
+    <string name="dolby_preset_dynamic">Dynamic</string>
+    <string name="dolby_preset_cinema">Cinema</string>
+    <string name="dolby_preset_studio">Studio</string>
+    <string name="dolby_preset_crisp">Crisp</string>
+
+    <!-- Sound effects -->
+    <string name="dolby_fx_title">Sound effects</string>
+    <string name="dolby_fx_caption">Changes apply to the profile in use: <xliff:g id="profile">%1$s</xliff:g>.</string>
+    <string name="dolby_fx_bass_head">Bass and clarity</string>
+    <string name="dolby_fx_bass_sub">Shape the low, mid and high frequencies</string>
+    <string name="dolby_bass_title">Bass enhancer</string>
+    <string name="dolby_bass_summary">Deeper bass from the speaker or headphones</string>
+    <string name="dolby_bass_curve">Bass curve</string>
+    <string name="dolby_bass_curve_balanced">Balanced</string>
+    <string name="dolby_bass_curve_sub">Sub boost</string>
+    <string name="dolby_bass_curve_punch">Punch</string>
+    <string name="dolby_bass_level">Bass level</string>
+    <string name="dolby_bass_cutoff">Bass cut-off</string>
+    <string name="dolby_vbass_title">Virtual sub-bass</string>
+    <string name="dolby_vbass_summary">Adds harmonics so small speakers sound like they reach lower</string>
+    <string name="dolby_vbass_level">Intensity</string>
+    <string name="dolby_mid_title">Mid enhancer</string>
+    <string name="dolby_mid_summary">Clearer vocals and instruments</string>
+    <string name="dolby_mid_level">Mid level</string>
+    <string name="dolby_treble_title">Treble enhancer</string>
+    <string name="dolby_treble_summary">Crisper highs</string>
+    <string name="dolby_treble_level">Treble level</string>
+    <string name="dolby_optimizer_title">Audio optimizer and peak limiter</string>
+    <string name="dolby_optimizer_summary">Stops clipping and speaker distortion when the equalizer or bass is pushed hard</string>
+    <string name="dolby_fx_volume_head">Volume</string>
+    <string name="dolby_fx_volume_sub">Keep the loudness steady</string>
+    <string name="dolby_leveler_title">Volume leveler</string>
+    <string name="dolby_leveler_summary">Keeps quiet and loud parts at a similar volume</string>
+    <string name="dolby_leveler_amount">Leveler strength</string>
+    <string name="dolby_volmax">Loudness boost</string>
+    <string name="dolby_modeler_title">Volume modeler</string>
+    <string name="dolby_modeler_summary">Keeps the balance of bass and treble right at low volume</string>
+    <string name="dolby_fx_surround_head">Surround</string>
+    <string name="dolby_fx_surround_sub_spk">Virtual surround on the speaker</string>
+    <string name="dolby_fx_surround_sub_hp">Virtual surround on headphones</string>
+    <string name="dolby_surround_spk">Speaker surround</string>
+    <string name="dolby_surround_hp">Headphone surround</string>
+    <string name="dolby_surround_summary">Creates virtual surround sound around you</string>
+    <string name="dolby_decoder_title">Surround decoder</string>
+    <string name="dolby_decoder_summary">Pulls surround channels out of stereo sound</string>
+    <string name="dolby_virt_strength">Surround strength</string>
+    <string name="dolby_surround_boost">Surround boost</string>
+    <string name="dolby_front_angle">Front speaker angle</string>
+    <string name="dolby_surround_angle">Surround speaker angle</string>
+    <string name="dolby_height_angle">Height speaker angle</string>
+    <string name="dolby_diffusion">Front soundstage spread</string>
+    <string name="dolby_room">Virtual room</string>
+    <string name="dolby_fx_widen_head">Stereo widening</string>
+    <string name="dolby_fx_widen_sub">Spread the left and right channels</string>
+    <string name="dolby_widen_title">Stereo widening</string>
+    <string name="dolby_widen_summary">Moves left and right further apart</string>
+    <string name="dolby_stage">Soundstage</string>
+    <string name="dolby_stage_narrow">Narrow (focused)</string>
+    <string name="dolby_stage_natural">Natural (balanced)</string>
+    <string name="dolby_stage_wide">Wide (expanded)</string>
+    <string name="dolby_stage_ultra">Ultra-wide (cinema 3D)</string>
+    <string name="dolby_stage_custom">Your own width (<xliff:g id="width">%1$d</xliff:g>)</string>
+    <string name="dolby_stage_width">Stage width</string>
+    <string name="dolby_fx_spatial_head">Spatial audio</string>
+    <string name="dolby_fx_spatial_sub">3D sound with height, and extra volume</string>
+    <string name="dolby_spatial_title">Spatial audio</string>
+    <string name="dolby_spatial_summary">3D sound that seems to come from around and above you</string>
+    <string name="dolby_height_mode">3D height</string>
+    <string name="dolby_height_off">Off (horizontal only)</string>
+    <string name="dolby_height_front">Front elevation</string>
+    <string name="dolby_height_full">Full 3D sky canopy</string>
+    <string name="dolby_spatial_amount">Spatial intensity</string>
+    <string name="dolby_spatial_angle">Soundstage angle</string>
+    <string name="dolby_boost_title">Volume boost</string>
+    <string name="dolby_boost_off">Off</string>
+    <string name="dolby_boost_summary">Makes everything louder, on top of the speaker boost. A limiter keeps it from distorting. Works with Dolby and Spatial audio on or off.</string>
+    <string name="dolby_fx_dialog_head">Dialogue</string>
+    <string name="dolby_fx_dialog_sub">Make voices easier to follow</string>
+    <string name="dolby_dialogue_title">Dialogue enhancer</string>
+    <string name="dolby_dialogue_summary">Clearer voices and speech</string>
+    <string name="dolby_dialogue_amount">Dialogue strength</string>
+    <string name="dolby_ducking">Turn down the rest while people talk</string>
+    <string name="dolby_reverb_title">Reverb suppression</string>
+    <string name="dolby_reverb_summary">Less room echo, for cleaner speech</string>
+    <string name="dolby_reverb_amount">Suppression strength</string>
+    <string name="dolby_reset_title">Reset <xliff:g id="profile">%1$s</xliff:g></string>
+    <string name="dolby_reset_summary">Puts the profile\'s equalizer and effects back to their defaults</string>
+    <string name="dolby_reset_confirm">The equalizer and every sound effect of this profile go back to how Dolby tuned them.</string>
+    <string name="dolby_reset_ok">Reset</string>
+    <string name="dolby_reset_done"><xliff:g id="profile">%1$s</xliff:g> is back to its defaults</string>
+
+    <!-- Per-app profiles -->
+    <string name="dolby_apps_title">Per-app profiles</string>
+    <string name="dolby_apps_switch">Switch profiles by app</string>
+    <string name="dolby_apps_switch_summary">Uses the profile you set for the app that\'s playing</string>
+    <string name="dolby_apps_hp_only">Only with headphones or Bluetooth</string>
+    <string name="dolby_apps_hp_only_summary">The speaker keeps the profile you picked</string>
+    <string name="dolby_apps_search">Search apps</string>
+    <string name="dolby_apps_loading">Loading apps…</string>
+    <string name="dolby_apps_none">No apps match</string>
+    <string name="dolby_apps_own">Own profile</string>
+    <string name="dolby_apps_follows">Follows the main profile</string>
+    <string name="dolby_apps_default">Default</string>
+    <string name="dolby_apps_pick_summary">Dolby switches to this profile while the app plays sound.</string>
+    
+    <!-- Game Mode (Performance > Game Mode, and its own app icon) -->
+    <string name="gm_title">Game Mode</string>
+    <string name="gm_is_on">Game Mode is on</string>
+    <string name="gm_is_off">Game Mode is off</string>
+    <plurals name="gm_games">
+        <item quantity="one"><xliff:g id="count">%d</xliff:g> game</item>
+        <item quantity="other"><xliff:g id="count">%d</xliff:g> games</item>
+    </plurals>
+    <string name="gm_sidebar_on">sidebar on</string>
+    <string name="gm_sidebar_off">sidebar off</string>
+    <string name="gm_boost">Gaming boost</string>
+    <string name="gm_boost_caption">Prioritises speed over battery while a game is open. Changes apply right away.</string>
+    <string name="gm_state_on">On</string>
+    <string name="gm_state_off">Off</string>
+    <string name="gm_off_line">Games run like any other app</string>
+    <string name="gm_turn_on">Turn on</string>
+    <string name="gm_turn_off">Turn off</string>
+    <string name="gm_fact_games">games</string>
+    <string name="gm_fact_sidebar">sidebar</string>
+    <string name="gm_fact_meter">meter</string>
+    <string name="gm_header_games">Games</string>
+    <string name="gm_header_play">While you play</string>
+    <string name="gm_header_shortcut">Shortcut</string>
+    <string name="gm_sidebar">Game sidebar</string>
+    <string name="gm_sidebar_desc">A small handle on the screen edge; swipe it in for the game panel</string>
+    <string name="gm_meter">FPS and RAM meter</string>
+    <string name="gm_meter_desc">Frame rate and free memory over the game. Hold and drag it to move it</string>
+    <string name="gm_solid">Solid meter background</string>
+    <string name="gm_solid_on">A small tile behind the numbers, easy to read on any game</string>
+    <string name="gm_solid_off">See-through, so less of the game is covered</string>
+    <string name="gm_meter_bg">Meter background</string>
+    <string name="gm_solid_tile">Solid tile</string>
+    <string name="gm_see_through">See-through</string>
+    <string name="gm_notif">Notifications</string>
+    <string name="gm_calls">Calls</string>
+    <string name="gm_bright">Brightness lock</string>
+    <string name="gm_bright_desc">Auto-brightness leaves the screen alone while you play</string>
+    <string name="gm_touch">Mistouch prevention</string>
+    <string name="gm_touch_desc">The notification shade stays shut in games; turn it off from the sidebar</string>
+    <string name="gm_colour">Game colour plus</string>
+    <string name="gm_colour_desc">Richer colours in games (the screen\'s Vivid mode)</string>
+    <string name="gm_see_it">See it in a game</string>
+    <string name="gm_see_it_desc">The sidebar and meter, live</string>
+    <string name="gm_on">On</string>
+    <string name="gm_off">Off</string>
+    <string name="gm_shown">Shown</string>
+    <string name="gm_hidden">Hidden</string>
+    <string name="gm_drawer">Show in app drawer</string>
+    <string name="gm_drawer_desc">Open Game Mode straight from your app list</string>
+    <string name="gm_footer">Everything under While you play only applies while a game from your list is open, and goes back to normal when you leave it. Heat protection still slows the phone down if it gets too warm.</string>
+
+    <string name="gm_notif_default">Default</string>
+    <string name="gm_notif_default_desc">Pop-ups as usual.</string>
+    <string name="gm_notif_default_short">Pop-ups as usual</string>
+    <string name="gm_notif_minimal">Minimal</string>
+    <string name="gm_notif_minimal_desc">No pop-ups over the game. Notifications wait in the shade; alarms and calls still come through.</string>
+    <string name="gm_notif_minimal_short">No pop-ups over the game</string>
+    <string name="gm_notif_off">Off</string>
+    <string name="gm_notif_off_desc">Do not disturb while you play: only what your Do not disturb settings allow gets through.</string>
+    <string name="gm_notif_off_short">Do not disturb while you play</string>
+    <string name="gm_calls_full">Full screen</string>
+    <string name="gm_calls_full_desc">The call screen opens over the game.</string>
+    <string name="gm_calls_full_short">The call screen opens over the game</string>
+    <string name="gm_calls_popup">Pop-up</string>
+    <string name="gm_calls_popup_desc">A small call bubble at the top; answer or decline without leaving the game.</string>
+    <string name="gm_calls_popup_short">A small call bubble at the top</string>
+    <string name="gm_calls_refuse">Refuse all</string>
+    <string name="gm_calls_refuse_desc">Calls are declined while you play and show up as missed calls.</string>
+    <string name="gm_calls_refuse_short">Calls are declined while you play</string>
+    <string name="gm_choice_footer">Only while a game from your list is open. Outside games everything works as usual.</string>
+    <string name="gm_pic_incoming">Incoming call</string>
+
+    <!-- the game panel and the meter -->
+    <string name="gm_handle_desc">Open the game panel</string>
+    <string name="gm_settings_desc">Game Mode settings</string>
+    <string name="gm_boost_on_line"><xliff:g id="level">%1$s</xliff:g>: speed before battery</string>
+    <string name="gm_boost_off_line">Off: normal speed</string>
+    <string name="gm_t_calls">Calls</string>
+    <string name="gm_t_notif">Notifications</string>
+    <string name="gm_t_bright">Brightness lock</string>
+    <string name="gm_t_meter">FPS and RAM</string>
+    <string name="gm_t_shot">Screenshot</string>
+    <string name="gm_t_shot_value">Take one</string>
+    <string name="gm_t_rec">Screen record</string>
+    <string name="gm_t_rec_start">Start</string>
+    <string name="gm_t_rec_on">Recording</string>
+    <string name="gm_t_touch">Mistouch</string>
+    <string name="gm_t_colour">Colour plus</string>
+    <string name="gm_live_fps">FPS</string>
+    <string name="gm_live_ram">GB RAM free</string>
+    <string name="gm_live_temp">battery</string>
+    <string name="gm_m_fps">FPS</string>
+    <string name="gm_m_ram">RAM</string>
+    <string name="gm_m_free">GB free</string>
+</resources>

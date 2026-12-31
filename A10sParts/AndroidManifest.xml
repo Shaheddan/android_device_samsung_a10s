@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.lineageos.settings.a10s"
+    android:sharedUserId="android.uid.system">
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Performance restarts the phone to switch profiles. -->
+    <uses-permission android:name="android.permission.REBOOT" />
+    <!-- Dolby Atmos: the effect on the output mix, the output in use, headphone correction. -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_ROUTING" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- persistent: the bypass service has to be running to catch every plug-in. -->
+    <application
+        android:name=".A10sPartsApp"
+        android:label="@string/app_title"
+        android:persistent="true"
+        android:theme="@style/Theme.SubSettingsBase">
+
+        <!-- Opened from Settings > Battery > Charging (a Settings patch adds the entry
+             and hides the stock "Charging control" and "Charging speed" ones). -->
+        <activity
+            android:name=".ChargingActivity"
+            android:label="@string/charging_title"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="org.lineageos.settings.action.DEVICE_CHARGING" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Settings > System > Performance: listed on that page by Settings itself
+             (IA_SETTINGS tile), with the active profile as its summary. -->
+        <activity
+            android:name=".PerformanceActivity"
+            android:label="@string/perf_title"
+            android:icon="@drawable/ic_settings_performance"
+            android:theme="@style/Theme.Performance"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.system" />
+            <meta-data
+                android:name="com.android.settings.icon"
+                android:resource="@drawable/ic_settings_performance" />
+            <meta-data
+                android:name="com.android.settings.summary_uri"
+                android:value="content://org.lineageos.settings.a10s.performance/getDynamicSummary/performance" />
+        </activity>
+
+        <!-- The same page in the app drawer; the switch on the page turns this off. -->
+        <activity-alias
+            android:name=".PerformanceLauncher"
+            android:targetActivity=".PerformanceActivity"
+            android:label="@string/perf_title"
+            android:icon="@drawable/ic_performance"
+            android:roundIcon="@drawable/ic_performance"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Game Mode > Notifications and Game Mode > Calls. -->
+        <activity
+            android:name=".GameChoiceActivity"
+            android:theme="@style/Theme.Performance"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="false" />
+
+        <!-- Game Mode in the app drawer: opens Performance's Game Mode page in a task of its
+             own. The page's "Show in app drawer" switch turns this off. -->
+        <activity
+            android:name=".GameModeHome"
+            android:label="@string/gm_title"
+            android:icon="@drawable/ic_game_mode"
+            android:roundIcon="@drawable/ic_game_mode"
+            android:taskAffinity="org.lineageos.settings.a10s.gamemode"
+            android:theme="@android:style/Theme.NoDisplay"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Settings > Display > Lock screen styles (CaveArt), listed there by Settings
+             itself (IA_SETTINGS tile). -->
+        <activity
+            android:name=".LockscreenActivity"
+            android:label="@string/lockscreen_title"
+            android:icon="@drawable/ic_settings_lockscreen"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.display" />
+            <meta-data
+                android:name="com.android.settings.icon"
+                android:resource="@drawable/ic_settings_lockscreen" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/lockscreen_tile_summary" />
+        </activity>
+
+        <!-- Settings > Display > Screen colours, listed there by Settings itself
+             (IA_SETTINGS tile), with the colour mode in use as its summary. -->
+        <activity
+            android:name=".ScreenColoursActivity"
+            android:label="@string/screen_title"
+            android:icon="@drawable/ic_settings_screen"
+            android:theme="@style/Theme.Performance"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.display" />
+            <meta-data
+                android:name="com.android.settings.icon"
+                android:resource="@drawable/ic_settings_screen" />
+            <meta-data
+                android:name="com.android.settings.summary_uri"
+                android:value="content://org.lineageos.settings.a10s.screen/getDynamicSummary/screen" />
+        </activity>
+        <!-- Settings > Battery > Battery health (the Settings patch adds the entry). -->
+        <activity
+            android:name=".BatteryHealthActivity"
+            android:label="@string/health_title"
+            android:theme="@style/Theme.Performance"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="org.lineageos.settings.action.BATTERY_HEALTH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Settings > Battery > Extreme Charging Mode (the Settings patch adds the entry). -->
+        <activity
+            android:name=".ExtremeChargingActivity"
+            android:label="@string/extreme_title"
+            android:theme="@style/Theme.Performance"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="org.lineageos.settings.action.EXTREME_CHARGING" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".ExtremeChargingTile"
+            android:label="@string/extreme_tile"
+            android:icon="@drawable/ic_qs_extreme"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Summaries of the Battery health, Extreme charging and Charging entries. -->
+        <provider
+            android:name=".BatterySummaryProvider"
+            android:authorities="org.lineageos.settings.a10s.battery"
+            android:exported="true" />
+
+        <provider
+            android:name=".ScreenSummaryProvider"
+            android:authorities="org.lineageos.settings.a10s.screen"
+            android:exported="true" />
+        <provider
+            android:name=".PerfSummaryProvider"
+            android:authorities="org.lineageos.settings.a10s.performance"
+            android:exported="true" />
+
+        <!-- Settings > Sound & vibration > Dolby Atmos, listed there by Settings itself
+             (IA_SETTINGS tile) with the profile in use as its summary. Music apps reach it
+             through their "Equalizer" button too. -->
+        <activity
+            android:name=".DolbyActivity"
+            android:label="@string/dolby_title"
+            android:icon="@drawable/ic_settings_dolby"
+            android:theme="@style/Theme.Performance"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.media.action.DISPLAY_AUDIO_EFFECT_CONTROL_PANEL" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.CATEGORY_CONTENT_MUSIC" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.sound" />
+            <meta-data
+                android:name="com.android.settings.icon"
+                android:resource="@drawable/ic_settings_dolby" />
+            <meta-data
+                android:name="com.android.settings.summary_uri"
+                android:value="content://org.lineageos.settings.a10s.dolby/getDynamicSummary/dolby" />
+        </activity>
+        <activity
+            android:name=".DolbyEqActivity"
+            android:label="@string/dolby_eq_title"
+            android:theme="@style/Theme.Performance"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="false" />
+        <activity
+            android:name=".DolbyFxActivity"
+            android:label="@string/dolby_fx_title"
+            android:theme="@style/Theme.Performance"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="false" />
+        <activity
+            android:name=".DolbyAppsActivity"
+            android:label="@string/dolby_apps_title"
+            android:theme="@style/Theme.Performance"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="false" />
+        <provider
+            android:name=".DolbySummaryProvider"
+            android:authorities="org.lineageos.settings.a10s.dolby"
+            android:exported="true" />
+        <service
+            android:name=".DolbyTile"
+            android:label="@string/dolby_title"
+            android:icon="@drawable/ic_qs_dolby"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+
+
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".BypassService"
+            android:exported="false" />
+    </application>
+</manifest>
