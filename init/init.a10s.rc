@@ -17,3 +17,30 @@ on post-fs-data
 # The vibrator service runs as system
 on boot
     chown system system /sys/class/timed_output/vibrator/enable
+
+# Performance (Settings > System > Performance). The profile is read once per start of the
+# phone, so another one only takes effect after a restart. init.rc loads the persistent
+# properties in its own post-fs-data action, which runs before this one.
+#
+# Compressed RAM (zram) size in percent of RAM, and swap to storage in MB. 75 % is this
+# phone's default (ro.a10s.ram.zram_default in product.prop has to be the same). The vendor's
+# init.ago.rc sets the compression and the swappiness, and would turn its own swap on before
+# this runs; vendor_overlay.mk keeps it from that. A10sParts shows what was used from
+# sys.a10s.ram.*, and Android moves idle pages to the storage file once a day.
+on post-fs-data
+    setprop sys.a10s.perf.active ${persist.sys.a10s.perf.profile:-smooth}
+    setprop sys.a10s.perf.game off
+    setprop sys.a10s.ram.zram ${persist.sys.a10s.ram.zram:-75}
+    setprop sys.a10s.ram.wb ${persist.sys.a10s.ram.wb:-0}
+    swapon_all /system_ext/etc/a10s/fstab.zram${sys.a10s.ram.zram}_wb${sys.a10s.ram.wb}
+
+on boot
+    # Clock floors for touches and games: a10s_perf (perf/) runs as system
+    chown system system /proc/ppm/policy/hard_userlimit_min_cpu_freq
+    chown system system /sys/kernel/ged/hal/custom_boost_gpu_freq
+    # Bypass charging and charging control: health/ and A10sParts run as system
+    chown system system /proc/mtk_battery_cmd/current_cmd
+
+# Not before: the start of the phone has MediaTek's own boost.
+on property:sys.boot_completed=1
+    start a10s_perf

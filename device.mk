@@ -39,13 +39,25 @@ PRODUCT_AAPT_PREF_CONFIG := xhdpi
 # GMS
 TARGET_USES_MINI_GAPPS := true
 
-# Init
+# Init, and the swap sizes it picks from (Settings > System > Performance > Memory): one fstab
+# per compressed RAM size (percent) and size of swap to storage (MB)
 PRODUCT_PACKAGES += \
     init.a10s.rc
+
+PRODUCT_COPY_FILES += \
+    $(foreach z,25 50 75 100,$(foreach w,0 512 1024 2048, \
+        $(LOCAL_PATH)/configs/zram/fstab.zram$(z)_wb$(w):$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/a10s/fstab.zram$(z)_wb$(w)))
 
 # Lock screen styles: CaveArt, plus Vector and NeoZygisk for the switch in Settings (caveart/)
 PRODUCT_PACKAGES += \
     CaveArt
+
+# Settings pages: Performance with Game Mode and Memory, Charging, Battery health, Extreme
+# Charging Mode, Screen colours, Dolby Atmos and the CaveArt switch, as on the A phones
+PRODUCT_PACKAGES += \
+    A10sParts \
+    a10s_perf \
+    vendor.lineage.health-service.a10s
 
 # Overlays
 PRODUCT_PACKAGES += \
@@ -76,3 +88,6 @@ PRODUCT_SOONG_NAMESPACES += \
 # Vibrator: Android 16 only talks to an AIDL service, the vendor only has a HIDL one
 PRODUCT_PACKAGES += \
     android.hardware.vibrator-service.a10s
+
+# Files laid over the ready vendor image: Dolby and the swap setup
+include $(LOCAL_PATH)/vendor_overlay.mk

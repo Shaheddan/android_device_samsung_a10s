@@ -96,6 +96,9 @@ SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 # Verified Boot is off, vbmeta on the phone has to be the disabled one
 BOARD_AVB_ENABLE := false
 
+# vendor_overlay.mk copies ready libraries, which the build only allows with this
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+
 # Vendor. It is not built here: vendor/samsung/a10s brings a ready image and sets
 # BOARD_PREBUILT_VENDORIMAGE. Samsung's own CWD3 vendor can't be used, see docs/VENDOR.md.
 -include vendor/samsung/a10s/BoardConfigVendor.mk

@@ -34,6 +34,9 @@
     <bool name="config_wifi_background_scan_support">true</bool>
     <bool name="config_wifi_batched_scan_supported">false</bool>
     <bool name="config_wifi_dual_band_support">false</bool>
+    <!-- Swap to storage (Settings > System > Performance > Memory): move compressed pages that
+         weren't used for long to the file once a day. Does nothing while it is off. -->
+    <bool name="config_zramWriteback">true</bool>
     <bool name="skip_restoring_network_selection">true</bool>
 	
     <dimen name="rounded_corner_radius">20.0dip</dimen>
