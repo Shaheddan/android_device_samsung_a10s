@@ -4,23 +4,25 @@ What we found while testing other people's ROMs on real A10s phones (SM-A107F) i
 
 | Bug | Cause | Status in this tree |
 |---|---|---|
-| No screen lock can be set | The TEE's storage folder is missing | Fixed in `rootdir/etc/init.a10s.tee.rc`, not built yet |
+| No screen lock can be set | The TEE's storage folder is missing | Fixed in `init/init.a10s.rc`, not built yet |
 | Screen lock fails with keymaster error -26 | Not known | Open, only seen on LineageOS 20 with the 4.9 kernel |
-| Fingerprint sensor doesn't answer | Kernel or firmware, not the driver and not the wiring | Should work with the 4.19 kernel and the Android 11 vendor, not built yet |
-| Bluetooth devices pair but don't connect | No Bluetooth profile is switched on | Already set in `system.prop` |
-| Bluetooth connects but has no sound | The vendor audio policy asks for a module Android 13 no longer has | Patches in `patches/lineage-20`, not built yet |
+| Fingerprint sensor doesn't answer | Kernel or firmware, not the driver and not the wiring | Works on Infinity X with a 4.19 kernel, not built yet here |
+| Bluetooth devices pair but don't connect | No Bluetooth profile is switched on | Set in `product.prop`, the same settings fixed it on LineageOS 20 |
+| Bluetooth connects but has no sound | The vendor audio policy asks for a module Android no longer has | Own audio HAL (`bluetooth/`) with its patches, not built yet |
+| No vibration | Android 16 only talks to an AIDL vibrator service, the vendor has a HIDL one | Own service in `vibrator/`, not built yet |
 | File transfer (MTP) sometimes stops until a reboot | Not known | Open, test again on our own build |
 | SIM, calls, SMS, mobile data | Not tested yet, but 4G signal was fine on LineageOS 20 | Open |
+| SELinux is always permissive | `CONFIG_SECURITY_SELINUX_ALWAYS_PERMISSIVE` in the kernel config | Open, turn it off before a release |
 
 ## Reference ROMs
 
 **LineageOS 20** (`20.0-20240630-UNOFFICIAL-a10s`): has the bugs above. Kernel 4.9, Android 10 vendor files, `ro.crypto.state` is `unsupported`, 64-bit.
 
-**Project Infinity X 3.9** (Android 16): the ROM where the fingerprint works. Kernel 4.19.325, Samsung's Android 11 vendor (CWD3), 64-bit. Use it as the reference. A difference from it shows where to look, it isn't automatically the fix.
+**Project Infinity X 3.9** (Android 16): the ROM where the fingerprint works. Kernel 4.19.325, a 64-bit vendor made from Android 11 files (`docs/VENDOR.md`). Use it as the reference. A difference from it shows where to look, it isn't automatically the fix.
 
 ## Firmware
 
-This tree keeps Samsung's own vendor partition, so the phone has to be on the Android 11 firmware **A107FXXS8CWD3** before flashing.
+The phone has to be on the Android 11 firmware **A107FXXS8CWD3** before flashing. The zip checks the bootloader and stops on older ones.
 
 The CWD3 bootloader passes `skip_initramfs` to the kernel. With the normal partition layout of this tree that is fine. A ROM with dynamic partitions needs the boot ramdisk, so its kernel has to ignore that option. GabrielNeugebauer's `android_kernel_samsung_a10s` has that change ("initramfs: Ignore skip_initramfs", dfac7c12bb77).
 
@@ -55,14 +57,9 @@ This tree ships `sysbta`, a Bluetooth audio HAL on the system side, and sets `pe
 - `frameworks/av`: replace the vendor's `a2dp` module with `sysbta`, and drop the A2DP ports of the primary module.
 - `packages/modules/Bluetooth`: connect to the `sysbta` service.
 
-Infinity X has the same property and runs the same service. The patches are by Peter Cai and Pierre-Hugues Husson (TrebleDroid), taken from AndyCGYan's `lineage_patches_unified`, branch `lineage-20-td`.
+Infinity X has the same property and runs the same service. The patches are by Peter Cai and Pierre-Hugues Husson (TrebleDroid).
 
-Apply them from the top of the source tree after every sync:
-
-```
-bash device/samsung/a10s/patches/apply-patches.sh --check
-bash device/samsung/a10s/patches/apply-patches.sh
-```
+**Test with the fix module on LineageOS 20** (kernel 4.9.200, `a10s_bt_fix`): the `bluetooth` audio module now loads, all 12 profile services run, a headset connected with AAC, became the active device and its sound output opened. Nothing was played in the 8 seconds it was connected, so sound itself is still not confirmed.
 
 ## Smaller things seen on LineageOS 20
 
@@ -70,9 +67,22 @@ bash device/samsung/a10s/patches/apply-patches.sh
 - On one phone the audio HAL couldn't open `/dev/ccci_aud`, the modem's voice device, about 100 times a second. Check call audio on our build.
 - The Bluetooth address on one phone was a placeholder (`00:00:46:00:00:01`).
 
+## Hardware facts for the settings app
+
+From a full survey on LineageOS 20 (kernel 4.9.200, bootloader A107FXXU8BUF1). The kernel of this tree has the same controls.
+
+- Charging: `/proc/mtk_battery_cmd/current_cmd` and `en_power_path`, `/sys/devices/platform/charger/input_current`, `batt_slate_mode` and `store_mode` in `/sys/class/power_supply/battery`. Read only so far, not tried out.
+- CPU limits: `/proc/ppm/policy/hard_userlimit_min_cpu_freq` and `hard_userlimit_max_cpu_freq`. GPU: `/proc/gpufreq/gpufreq_opp_freq`.
+- Touching the screen already makes MediaTek's power service raise the CPU to 2001 and 1500 MHz.
+- Vibrator: `/sys/class/timed_output/vibrator/enable`, time in ms, no strength control.
+- Sensors: accelerometer (BMA253), light, proximity (STK3332), step counter, significant motion and a grip sensor. No compass and no gyroscope.
+- Screen brightness: `/sys/class/leds/lcd-backlight`, 0 to 255. No mDNIe, so screen colours need another way than on the Exynos phones.
+- Partitions: system 3674210304, vendor 469762048, product 452984832, boot and recovery 33554432 bytes.
+
 ## Sources
 
 - Device tree: hiratazx/android_device_samsung_a10s, branch `main`
-- Vendor: hiratazx/android_vendor_samsung_a10s, branch `main`
-- Kernel: samsung-mt6765-devs/android_kernel_samsung_a10s, branch `lineage-21` (4.19.150)
+- Vendor: see `docs/VENDOR.md`
+- Kernel: Shaheddan/android_kernel_samsung_a10s, branch `lineage-23.2`, made from samsung-mt6765-devs' `lineage-21` (4.19.150)
+- Platform patches: TrebleDroid's, from MisterZtr/LineageOS_gsi, branch `lineage-23.2`
 - Kernel compiler: samsung-mt6765-devs/clang_11.x
