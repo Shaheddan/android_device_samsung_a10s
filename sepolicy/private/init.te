@@ -1,0 +1,2 @@
+# init.a10s.rc: hand the clock and charger nodes to their users
+allow init { proc_type sysfs_type }:file { setattr w_file_perms };

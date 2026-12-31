@@ -1,0 +1,8 @@
+type hal_lineage_health_a10s, domain, coredomain;
+hal_server_domain(hal_lineage_health_a10s, hal_lineage_health)
+
+type hal_lineage_health_a10s_exec, exec_type, system_file_type, file_type;
+init_daemon_domain(hal_lineage_health_a10s)
+
+# /proc/mtk_battery_cmd/current_cmd has no label of its own
+allow hal_lineage_health_a10s proc:file rw_file_perms;

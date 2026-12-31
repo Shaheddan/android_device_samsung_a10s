@@ -1,0 +1,15 @@
+type a10s_perf, domain, coredomain;
+
+type a10s_perf_exec, exec_type, system_file_type, file_type;
+init_daemon_domain(a10s_perf)
+
+# The touchscreen
+allow a10s_perf input_device:dir r_dir_perms;
+allow a10s_perf input_device:chr_file r_file_perms;
+
+# /proc/ppm and /sys/kernel/ged. The vendor's policy labels them, and its types can't be
+# named here.
+allow a10s_perf proc_type:dir search;
+allow a10s_perf proc_type:file rw_file_perms;
+allow a10s_perf sysfs_type:dir search;
+allow a10s_perf sysfs_type:file rw_file_perms;

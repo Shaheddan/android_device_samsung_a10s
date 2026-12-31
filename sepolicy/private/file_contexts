@@ -3,3 +3,14 @@
 
 # Vibrator service (vibrator/)
 /(system_ext|system/system_ext)/bin/hw/android\.hardware\.vibrator-service\.a10s    u:object_r:hal_vibrator_a10s_exec:s0
+
+# Clock floors for touches and games (perf/)
+/(system_ext|system/system_ext)/bin/a10s_perf    u:object_r:a10s_perf_exec:s0
+
+# Charging control (health/)
+/(system_ext|system/system_ext)/bin/hw/vendor\.lineage\.health-service\.a10s    u:object_r:hal_lineage_health_a10s_exec:s0
+
+# Files laid over /vendor (vendor_overlay.mk). Android only lays a folder over /vendor when both have the same label.
+/(product|system/product)/vendor_overlay/[0-9]+/etc(/.*)?    u:object_r:vendor_configs_file:s0
+/(product|system/product)/vendor_overlay/[0-9]+/bin/hw/vendor\.dolby\.hardware\.dms@2\.0-service    u:object_r:hal_dms_default_exec:s0
+/data/vendor/dolby(/.*)?    u:object_r:dolby_vendor_data_file:s0

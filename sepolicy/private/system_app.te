@@ -1,0 +1,13 @@
+# A10sParts: the bypass node, live clocks, battery values and zram's numbers
+allow system_app proc:file rw_file_perms;
+allow system_app sysfs_type:dir r_dir_perms;
+allow system_app sysfs_type:lnk_file r_file_perms;
+allow system_app sysfs_type:file r_file_perms;
+
+# Battery health. The files in /efs/FactoryApp have a label from the vendor's policy that
+# can't be named here, so this only covers the way there (docs/BUG-NOTES.md).
+allow system_app efs_file:dir search;
+
+# The saturation of the screen
+allow system_app surfaceflinger_service:service_manager find;
+binder_call(system_app, surfaceflinger)
