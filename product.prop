@@ -27,14 +27,32 @@ persist.bluetooth.system_audio_hal.enabled=true
 ro.llk.enable=0
 ro.khungtask.enable=0
 
+# Blur behind the notification shade, recents and dialogs. Without this Android doesn't offer
+# it at all. Settings > Display > Blur effects switches it off.
+ro.surface_flinger.supports_background_blur=1
+ro.sf.blurs_are_expensive=1
+
 # Display: 720x1520 at 271 dpi. PowerVR GE8320: draw apps with OpenGL, not Vulkan.
 ro.sf.lcd_density=280
 debug.hwui.renderer=skiagl
 ro.hwui.use_vulkan=false
 ro.surface_flinger.use_color_management=false
 
-# Memory: 2 or 3 GB
-ro.config.low_ram=true
+# Memory: 2 or 3 GB, set up like the Galaxy A10 (2 GB). Not ro.config.low_ram: that turns the
+# phone into an Android Go one, without blur, split screen and picture-in-picture.
+# lmkd may close the oldest cached apps when free memory gets low.
+ro.lmk.lowmem_min_oom_score=950
+# App heap, the values of phone-xhdpi-2048-dalvik-heap.mk. The vendor's own allow every app
+# 256 MB, too much for 2 GB.
+dalvik.vm.heapstartsize=8m
+dalvik.vm.heapgrowthlimit=192m
+dalvik.vm.heapsize=512m
+dalvik.vm.heaptargetutilization=0.75
+dalvik.vm.heapminfree=512k
+dalvik.vm.heapmaxfree=8m
+# Compressed RAM in percent, until one is picked in Settings > System > Performance > Memory.
+# init.a10s.rc has the same number.
+ro.a10s.ram.zram_default=75
 
 # Telephony: LTE, WCDMA and GSM on both SIMs
 ro.telephony.default_network=9,9
