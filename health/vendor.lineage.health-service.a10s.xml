@@ -1,0 +1,8 @@
+<!-- "framework", because the service is installed to system_ext -->
+<manifest version="1.0" type="framework">
+    <hal format="aidl">
+        <name>vendor.lineage.health</name>
+        <version>2</version>
+        <fqname>IChargingControl/default</fqname>
+    </hal>
+</manifest>

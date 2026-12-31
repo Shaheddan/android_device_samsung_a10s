@@ -1,0 +1,4 @@
+service vendor.lineage_health /system_ext/bin/hw/vendor.lineage.health-service.a10s
+    class hal
+    user system
+    group system
