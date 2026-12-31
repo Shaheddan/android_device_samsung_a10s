@@ -1,20 +1,33 @@
+//
+// Bluetooth audio HAL on the system side (sysbta), by Peter Cai for TrebleDroid.
+// Taken from TrebleDroid/device_phh_treble, branch android-16.0 (ad694645eb59).
+//
+
 cc_binary {
     name: "android.hardware.bluetooth.audio-service-system",
-    vintf_fragments: ["bluetooth_audio_system.xml"],
+    vintf_fragment_modules: ["bluetooth_audio_system.xml"],
     init_rc: ["android.hardware.bluetooth.audio-service-system.rc"],
     relative_install_path: "hw",
     srcs: [
         "BluetoothAudioProvider.cpp",
         "BluetoothAudioProviderFactory.cpp",
         "A2dpOffloadAudioProvider.cpp",
+        "A2dpOffloadCodecAac.cpp",
+        "A2dpOffloadCodecFactory.cpp",
+        "A2dpOffloadCodecSbc.cpp",
         "A2dpSoftwareAudioProvider.cpp",
         "HearingAidAudioProvider.cpp",
+        "HfpOffloadAudioProvider.cpp",
+        "HfpSoftwareAudioProvider.cpp",
         "LeAudioOffloadAudioProvider.cpp",
         "LeAudioSoftwareAudioProvider.cpp",
         "service_system.cpp",
     ],
     header_libs: [
         "libhardware_headers",
+    ],
+    defaults: [
+        "latest_android_hardware_bluetooth_audio_ndk_shared",
     ],
     shared_libs: [
         "libbase",
@@ -25,7 +38,6 @@ cc_binary {
         "libhidlbase",
         "liblog",
         "libutils",
-        "android.hardware.bluetooth.audio-V2-ndk",
         "libbluetooth_audio_session_aidl_system",
     ],
     required: [
@@ -37,4 +49,9 @@ cc_binary {
         "android.hardware.audio@7.0-impl-system",
         "android.hardware.audio@7.1-impl-system",
     ],
+}
+
+vintf_fragment {
+    name: "bluetooth_audio_system.xml",
+    src: "bluetooth_audio_system.xml",
 }

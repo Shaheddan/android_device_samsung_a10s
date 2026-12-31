@@ -1,3 +1,8 @@
+//
+// Bluetooth audio HAL on the system side (sysbta), by Peter Cai for TrebleDroid.
+// Taken from TrebleDroid/device_phh_treble, branch android-16.0 (ad694645eb59).
+//
+
 cc_library_shared {
     name: "audio.sysbta.default",
     relative_install_path: "hw",
@@ -9,8 +14,11 @@ cc_library_shared {
         "utils.cc",
     ],
     header_libs: ["libhardware_headers"],
+    defaults: [
+        "latest_android_hardware_audio_common_ndk_shared",
+        "latest_android_hardware_bluetooth_audio_ndk_shared",
+    ],
     shared_libs: [
-        "android.hardware.bluetooth.audio-V2-ndk",
         "libbluetooth_audio_session_aidl_system",
         "libaudioutils",
         "libbase",
