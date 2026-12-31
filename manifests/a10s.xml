@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  LineageOS 23.2 (Android 16 QPR2) for the Samsung Galaxy A10s (SM-A107F).
+  Copy this file to .repo/local_manifests/a10s.xml and sync.
+  Platform patches for this tree: device/samsung/a10s/patches/apply-patches.sh
+-->
+<manifest>
+  <project path="device/samsung/a10s" name="Shaheddan/android_device_samsung_a10s" remote="github" revision="lineage-23.2" />
+  <project path="kernel/samsung/a10s" name="Shaheddan/android_kernel_samsung_a10s" remote="github" revision="lineage-23.2" clone-depth="1" />
+
+  <!-- Clang 11, the compiler this 4.19 kernel is tested with -->
+  <project path="prebuilts/clang/host/linux-x86/clang-11.x" name="Shaheddan/clang_11.x" remote="github" revision="lineage-21" clone-depth="1" />
+
+  <!-- VNDK libraries for the Android 11 vendor. LineageOS 23.2 only has v31 and newer.
+       From the GitHub mirror of AOSP, the same commit as platform/prebuilts/vndk/v30. -->
+  <project path="prebuilts/vndk/v30" name="msft-mirror-aosp/platform.prebuilts.vndk.v30" remote="github" revision="5f9884aa352825291757dfd6694b874ad8c1805e" upstream="refs/heads/main" clone-depth="1" />
+</manifest>
