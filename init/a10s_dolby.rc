@@ -1,0 +1,19 @@
+# Dolby media service: keeps the Dolby tuning and its database for the effect. The service
+# and its libraries get into /vendor through vendor_overlay.mk.
+on post-fs-data
+    mkdir /data/vendor/dolby 0770 media media
+    restorecon_recursive /data/vendor/dolby
+
+service dms-hal-2-0 /vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service
+    class hal
+    disabled
+    user media
+    group audio media
+
+# A10sParts asks for the service only while Dolby Atmos is on. It is off by default here, so
+# a start of the phone with Dolby switched off doesn't load it for a moment.
+on property:sys.a10s.dolby.active=1
+    start dms-hal-2-0
+
+on property:sys.a10s.dolby.active=0
+    stop dms-hal-2-0

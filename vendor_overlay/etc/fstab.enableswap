@@ -1,0 +1,2 @@
+# Empty on purpose: the vendor's init.ago.rc turns swap on from this file. init.a10s.rc does it
+# instead, with the size picked in Settings > System > Performance > Memory.
