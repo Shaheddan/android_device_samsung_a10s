@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- The photos access CaveArt asks for in its manifest. -->
+<exceptions>
+    <exception package="com.android.CaveArt">
+        <permission name="android.permission.READ_MEDIA_IMAGES" fixed="false" />
+        <permission name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" fixed="false" />
+    </exception>
+</exceptions>

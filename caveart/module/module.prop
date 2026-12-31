@@ -1,0 +1,6 @@
+id=a10s_caveart
+name=Lock screen styles
+version=1.1
+versionCode=2
+author=shahed
+description=CaveArt on Vector + NeoZygisk for System UI. Added by Settings > Display > Lock screen styles; turn it off there to remove it.

@@ -1,0 +1,10 @@
+# Settings > Display > Lock screen styles (A10s Parts) sets sys.a10s.caveart.on or
+# sys.a10s.caveart.off to a new value each time the switch is turned on or off.
+# Both run in KernelSU-Next's own domain, the same way KernelSU-Next starts ksud at boot.
+# On: install NeoZygisk, Vector and the a10s_caveart module.
+# Off: remove a10s_caveart; its uninstall.sh takes out the other two at the next restart.
+on property:sys.a10s.caveart.on=*
+    exec_background u:r:ksu:s0 root -- /system/bin/sh /system_ext/etc/caveart/setup.sh
+
+on property:sys.a10s.caveart.off=*
+    exec_background u:r:ksu:s0 root -- /data/adb/ksud module uninstall a10s_caveart
