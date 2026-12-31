@@ -20,11 +20,12 @@ Device tree for Android 16 QPR2. Made from the `lineage-20` branch of this repo.
 
 - `/product` and `/system_ext` are folders in `/system`. There is no super partition.
 - `boot.img` has no ramdisk, `bootimg.mk` explains why.
-- The vendor image isn't built here, see `docs/VENDOR.md`.
+- The vendor is a ready image from the [vendor repo](https://github.com/Shaheddan/proprietary_vendor_samsung_a10s/tree/lineage-23.2), see `docs/VENDOR.md`.
 - `docs/BUG-NOTES.md` has everything found on real phones.
 
 ## Credits
 
 - hiratazx, k98max and the samsung-mt6765-devs for the trees and kernels before this one
+- k98max for the 64-bit vendor from Project Infinity X
 - TrebleDroid (Pierre-Hugues Husson, Peter Cai, Alberto Ponces) and MisterZtr for the patches that let Android 16 run on an old vendor
 - shinichi-c for CaveArt, JingMatrix for Vector and NeoZygisk

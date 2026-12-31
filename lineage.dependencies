@@ -2,5 +2,9 @@
   {
     "repository": "Shaheddan/android_kernel_samsung_a10s",
     "target_path": "kernel/samsung/a10s"
+  },
+  {
+    "repository": "Shaheddan/proprietary_vendor_samsung_a10s",
+    "target_path": "vendor/samsung/a10s"
   }
 ]
