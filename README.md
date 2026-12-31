@@ -22,6 +22,7 @@ Device tree for Android 16 QPR2. Made from the `lineage-20` branch of this repo.
 - `boot.img` has no ramdisk, `bootimg.mk` explains why.
 - The vendor is a ready image from the [vendor repo](https://github.com/Shaheddan/proprietary_vendor_samsung_a10s/tree/lineage-23.2), see `docs/VENDOR.md`.
 - `docs/BUG-NOTES.md` has everything found on real phones.
+- `docs/SETTINGS.md` explains the extra settings: Performance, Charging, Screen colours, Dolby Atmos and so on.
 
 ## Credits
 

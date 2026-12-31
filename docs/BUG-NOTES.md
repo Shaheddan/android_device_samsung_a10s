@@ -69,14 +69,14 @@ Infinity X has the same property and runs the same service. The patches are by P
 
 ## Hardware facts for the settings app
 
-From a full survey on LineageOS 20 (kernel 4.9.200, bootloader A107FXXU8BUF1). The kernel of this tree has the same controls.
+From a full survey on LineageOS 20 (kernel 4.9.200, bootloader A107FXXU8BUF1). The kernel of this tree has the same controls. `docs/SETTINGS.md` has what we use them for.
 
-- Charging: `/proc/mtk_battery_cmd/current_cmd` and `en_power_path`, `/sys/devices/platform/charger/input_current`, `batt_slate_mode` and `store_mode` in `/sys/class/power_supply/battery`. Read only so far, not tried out.
+- Charging: `/proc/mtk_battery_cmd/current_cmd` and `en_power_path`, `/sys/devices/platform/charger/input_current`, `batt_slate_mode` and `store_mode` in `/sys/class/power_supply/battery`. What the two numbers of `current_cmd` mean was read in the kernel driver, not tried out.
 - CPU limits: `/proc/ppm/policy/hard_userlimit_min_cpu_freq` and `hard_userlimit_max_cpu_freq`. GPU: `/proc/gpufreq/gpufreq_opp_freq`.
-- Touching the screen already makes MediaTek's power service raise the CPU to 2001 and 1500 MHz.
+- On LineageOS 20, touching the screen made MediaTek's power service raise the CPU to 2001 and 1500 MHz. The settings of the vendor used here have nothing for touches, so `perf/` does it.
 - Vibrator: `/sys/class/timed_output/vibrator/enable`, time in ms, no strength control.
 - Sensors: accelerometer (BMA253), light, proximity (STK3332), step counter, significant motion and a grip sensor. No compass and no gyroscope.
-- Screen brightness: `/sys/class/leds/lcd-backlight`, 0 to 255. No mDNIe, so screen colours need another way than on the Exynos phones.
+- Screen brightness: `/sys/class/leds/lcd-backlight`, 0 to 255. No mDNIe, screen colours use SurfaceFlinger's saturation.
 - Partitions: system 3674210304, vendor 469762048, product 452984832, boot and recovery 33554432 bytes.
 
 ## Sources
