@@ -1,0 +1,9 @@
+type hal_vibrator_a10s, domain, coredomain;
+hal_server_domain(hal_vibrator_a10s, hal_vibrator)
+
+type hal_vibrator_a10s_exec, exec_type, system_file_type, file_type;
+init_daemon_domain(hal_vibrator_a10s)
+
+# /sys/class/timed_output/vibrator/enable
+r_dir_file(hal_vibrator_a10s, sysfs)
+allow hal_vibrator_a10s sysfs_vibrator:file rw_file_perms;

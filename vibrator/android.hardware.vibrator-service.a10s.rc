@@ -1,0 +1,5 @@
+service vibrator-default /system_ext/bin/hw/android.hardware.vibrator-service.a10s
+    class hal
+    user system
+    group system
+    shutdown critical

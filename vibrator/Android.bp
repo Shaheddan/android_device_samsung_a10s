@@ -1,0 +1,27 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "android.hardware.vibrator-service.a10s",
+    relative_install_path: "hw",
+    init_rc: ["android.hardware.vibrator-service.a10s.rc"],
+    vintf_fragment_modules: ["android.hardware.vibrator-service.a10s.xml"],
+    srcs: [
+        "Vibrator.cpp",
+        "service.cpp",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "android.hardware.vibrator-V2-ndk",
+    ],
+    system_ext_specific: true,
+}
+
+vintf_fragment {
+    name: "android.hardware.vibrator-service.a10s.xml",
+    src: "android.hardware.vibrator-service.a10s.xml",
+    system_ext_specific: true,
+}
