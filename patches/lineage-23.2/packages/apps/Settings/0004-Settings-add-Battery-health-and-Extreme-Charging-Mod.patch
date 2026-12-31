@@ -1,0 +1,156 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: shahed <jamshidalinezhadian@gmail.com>
+Date: Fri, 1 Jan 2027 01:38:00 +0330
+Subject: [PATCH] Settings: add Battery health and Extreme Charging Mode to
+ Battery
+
+Both open the device's own pages and take their summaries from it, so they
+show the measured health and whether extreme charging is on. Charging
+optimisation shows its current mode the same way.
+
+The page keeps Android 16's layout: the same groups in the same order, and
+rows without icons.
+---
+ res/values/a10s_battery_strings.xml           | 16 ++++++
+ res/xml/power_usage_summary.xml               | 22 ++++++++
+ .../DeviceChargingPreferenceController.java   |  6 +++
+ .../DeviceExtraPreferenceController.java      | 50 +++++++++++++++++++
+ 4 files changed, 94 insertions(+)
+ create mode 100644 res/values/a10s_battery_strings.xml
+ create mode 100644 src/com/android/settings/fuelgauge/DeviceExtraPreferenceController.java
+
+diff --git a/res/values/a10s_battery_strings.xml b/res/values/a10s_battery_strings.xml
+new file mode 100644
+index 0000000..cf0c4e3
+--- /dev/null
++++ b/res/values/a10s_battery_strings.xml
+@@ -0,0 +1,16 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++     SPDX-FileCopyrightText: The LineageOS Project
++     SPDX-License-Identifier: Apache-2.0
++
++     Battery page entries of the Galaxy A10s, in a file of their own so the
++     patch does not depend on the ROM's strings files.
++-->
++<resources>
++    <string name="a10s_battery_health">Battery health</string>
++    <string name="a10s_battery_health_summary">See your battery\'s health and capacity</string>
++    <string name="a10s_battery_health_keywords">battery health, capacity, cycles, battery age, wear</string>
++    <string name="a10s_extreme_charging">Extreme Charging Mode</string>
++    <string name="a10s_extreme_charging_summary">Increase your charging speed</string>
++    <string name="a10s_extreme_charging_keywords">extreme charging, fast charge, charging speed</string>
++</resources>
+diff --git a/res/xml/power_usage_summary.xml b/res/xml/power_usage_summary.xml
+index 55bcc21..75bd825 100644
+--- a/res/xml/power_usage_summary.xml
++++ b/res/xml/power_usage_summary.xml
+@@ -60,6 +60,17 @@
+             settings:keywords="@string/keywords_battery_saver"
+             settings:controller="com.android.settings.fuelgauge.BatterySaverController" />
+ 
++        <!-- Battery health: the device's own page with the battery's measured health
++             (A10sParts on the Galaxy A10s). -->
++        <Preference
++            android:key="battery_health"
++            android:title="@string/a10s_battery_health"
++            android:summary="@string/a10s_battery_health_summary"
++            settings:keywords="@string/a10s_battery_health_keywords"
++            settings:controller="com.android.settings.fuelgauge.DeviceExtraPreferenceController">
++            <intent android:action="org.lineageos.settings.action.BATTERY_HEALTH" />
++        </Preference>
++
+         <Preference
+             android:fragment="com.android.settings.fuelgauge.SmartBatterySettings"
+             android:key="smart_battery_manager"
+@@ -88,6 +99,17 @@
+             <intent android:action="org.lineageos.settings.action.DEVICE_CHARGING" />
+         </Preference>
+ 
++        <!-- Extreme Charging Mode (A10sParts): below 50% on a charger, background work
++             that can wait is held back for a faster charge. -->
++        <Preference
++            android:key="extreme_charging"
++            android:title="@string/a10s_extreme_charging"
++            android:summary="@string/a10s_extreme_charging_summary"
++            settings:keywords="@string/a10s_extreme_charging_keywords"
++            settings:controller="com.android.settings.fuelgauge.DeviceExtraPreferenceController">
++            <intent android:action="org.lineageos.settings.action.EXTREME_CHARGING" />
++        </Preference>
++
+         <!-- Charging control -->
+         <lineageos.preference.LineagePartsPreference
+             android:key="charging_control"
+diff --git a/src/com/android/settings/fuelgauge/DeviceChargingPreferenceController.java b/src/com/android/settings/fuelgauge/DeviceChargingPreferenceController.java
+index 5347a4c..5c1fc49 100644
+--- a/src/com/android/settings/fuelgauge/DeviceChargingPreferenceController.java
++++ b/src/com/android/settings/fuelgauge/DeviceChargingPreferenceController.java
+@@ -35,6 +35,12 @@ public class DeviceChargingPreferenceController extends BasePreferenceController
+         return new Intent(ACTION).resolveActivity(context.getPackageManager()) != null;
+     }
+ 
++    @Override
++    public CharSequence getSummary() {
++        final CharSequence summary = DeviceExtraPreferenceController.deviceSummary(mContext, getPreferenceKey());
++        return summary != null ? summary : super.getSummary();
++    }
++
+     @Override
+     public int getAvailabilityStatus() {
+         return isProvided(mContext) ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
+diff --git a/src/com/android/settings/fuelgauge/DeviceExtraPreferenceController.java b/src/com/android/settings/fuelgauge/DeviceExtraPreferenceController.java
+new file mode 100644
+index 0000000..7cbc691
+--- /dev/null
++++ b/src/com/android/settings/fuelgauge/DeviceExtraPreferenceController.java
+@@ -0,0 +1,50 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++package com.android.settings.fuelgauge;
++
++import android.content.Context;
++import android.net.Uri;
++import android.os.Bundle;
++
++import com.android.settings.core.BasePreferenceController;
++
++/**
++ * An entry on the Battery page that opens one of the device's own pages (Battery health,
++ * Extreme Charging Mode). Shown only when the device ships the page; its summary comes
++ * from the device, so it follows the battery.
++ */
++public class DeviceExtraPreferenceController extends BasePreferenceController {
++
++    private static final Uri SUMMARY_URI =
++            Uri.parse("content://org.lineageos.settings.a10s.battery");
++
++    public DeviceExtraPreferenceController(Context context, String key) {
++        super(context, key);
++    }
++
++    /** The device's summary for the entry with this key, or null. */
++    static CharSequence deviceSummary(Context context, String key) {
++        try {
++            final Bundle b = context.getContentResolver().call(SUMMARY_URI,
++                    "getDynamicSummary", key, null);
++            return b != null ? b.getString("com.android.settings.summary") : null;
++        } catch (Exception e) {
++            return null;
++        }
++    }
++
++    @Override
++    public int getAvailabilityStatus() {
++        return mContext.getPackageManager().resolveContentProvider(
++                SUMMARY_URI.getAuthority(), 0) != null ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
++    }
++
++    @Override
++    public CharSequence getSummary() {
++        final CharSequence summary = deviceSummary(mContext, getPreferenceKey());
++        return summary != null ? summary : super.getSummary();
++    }
++}
